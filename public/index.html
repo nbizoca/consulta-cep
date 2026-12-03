@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de CEP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <div class="icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3.5 6.5 12 13l8.5-6.5"/>
+        </svg>
+      </div>
+      <h1>Consulta de CEP</h1>
+      <p class="subtitulo">Encontre o endereço completo a partir do CEP</p>
+    </header>
+
+    <form id="cep-form" novalidate>
+      <label for="cep">CEP</label>
+      <div class="input-group">
+        <input
+          type="text"
+          id="cep"
+          name="cep"
+          placeholder="00000-000"
+          maxlength="9"
+          inputmode="numeric"
+          autocomplete="postal-code"
+        >
+        <button type="submit" id="btn-consultar">
+          Consultar
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <p id="loading" class="loading hidden" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      Consultando CEP...
+    </p>
+    <p id="error" class="error hidden" role="alert"></p>
+
+    <section id="resultado" class="resultado hidden" aria-live="polite">
+      <h2>Endereço encontrado</h2>
+      <dl>
+        <dt>CEP</dt>
+        <dd id="res-cep"></dd>
+
+        <dt>Logradouro</dt>
+        <dd id="res-logradouro"></dd>
+
+        <dt>Bairro</dt>
+        <dd id="res-bairro"></dd>
+
+        <dt>Cidade</dt>
+        <dd id="res-localidade"></dd>
+
+        <dt>UF</dt>
+        <dd id="res-uf"></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
